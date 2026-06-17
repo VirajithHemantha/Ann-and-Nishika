@@ -11,7 +11,7 @@ import { Sparkles, MapPin, Calendar, Clock, Music, VolumeX } from "lucide-react"
  */
 
 const mandalaImage = "/images/mandala_gold.png";
-const brideGroomImage = "/images/couple.webp";
+const brideGroomImage = "/images/10 (2).png";
 
 type InviteImageProps = React.ComponentProps<"img"> & {
   eager?: boolean;
@@ -361,7 +361,7 @@ export default function WeddingInvitation() {
                 </span>
               )}
               <h1 className="font-cinzel text-4xl md:text-5xl text-stone-800 mb-4 tracking-tight">
-                Anjana & Nishan
+                Anjala & Nishan
               </h1>
               <p className="text-stone-500 text-sm tracking-[0.2em] font-light">JULY 23, 2026</p>
             </motion.div>
@@ -409,7 +409,7 @@ export default function WeddingInvitation() {
                 />
 
                 <div className="text-theme-100/35 rotate-90 whitespace-nowrap text-xs tracking-[0.55em] uppercase font-bold relative z-10">
-                  ANJANA & NISHAN
+                  ANJALA & NISHAN
                 </div>
               </motion.div>
 
@@ -537,7 +537,7 @@ export default function WeddingInvitation() {
                       transition={{ delay: 1, duration: 0.8 }}
                       className="font-playball text-[3rem] sm:text-[3.5rem] md:text-[5rem] text-stone-800 leading-[1.1] drop-shadow-sm"
                     >
-                      Anjana
+                      Anjala
                     </motion.h1>
                     <motion.div
                       initial={{ scale: 0 }}
@@ -676,7 +676,7 @@ export default function WeddingInvitation() {
                         <p className="text-[7px] md:text-[8px] uppercase tracking-[0.4em] font-bold text-stone-400">Loving Daughter of</p>
                         <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. Premachandra Rathnasinghe<br />& Mrs. Pushpa Vitharana</p>
                       </div>
-                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Anjana</h3>
+                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Anjala</h3>
                     </div>
                   </motion.div>
 
@@ -1028,7 +1028,7 @@ export default function WeddingInvitation() {
                       {wishStatus === 'success' ? (
                         <div className="text-center py-10 space-y-4 relative z-10">
                           <h3 className="font-playball text-4xl text-theme-800">Beautiful Words!</h3>
-                          <p className="text-stone-500 tracking-widest text-sm uppercase">Your wishes have been delivered to Anjana & Nishan.</p>
+                          <p className="text-stone-500 tracking-widest text-sm uppercase">Your wishes have been delivered to Anjala & Nishan.</p>
                         </div>
                       ) : (
                         <form className="space-y-8 text-left relative z-10" onSubmit={handleWishSubmit}>
@@ -1076,7 +1076,7 @@ export default function WeddingInvitation() {
                         Thank You
                       </div>
                       <p className="text-[9px] md:text-[11px] uppercase tracking-[0.8em] text-theme-600 font-bold relative z-10 bg-[#fdfaf5] px-6 py-2 rounded-full border border-theme-100/50 shadow-sm">With Love</p>
-                      <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">Anjana & Nishan</h3>
+                      <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">Anjala & Nishan</h3>
 
                       <motion.img
                         initial={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -1095,7 +1095,7 @@ export default function WeddingInvitation() {
               {/* Footer */}
               <footer className="py-12 border-t border-theme-200/30 text-center relative z-10 space-y-3">
                 <p className="text-[8px] md:text-[10px] uppercase tracking-[0.5em] text-stone-400 font-bold">
-                  © 2026 Anjana & Nishan. <span className="hidden md:inline">|</span><br className="md:hidden block mt-2" /> All rights reserved.
+                  © 2026 Anjala & Nishan. <span className="hidden md:inline">|</span><br className="md:hidden block mt-2" /> All rights reserved.
                 </p>
                 <p className="text-[8px] md:text-[10px] tracking-[0.3em] text-stone-400">
                   Contact: <a href="tel:0703593263" className="text-theme-600 font-bold hover:text-theme-800 transition-colors">Sudharma – 0703593263</a> | <a href="tel:0766080063" className="text-theme-600 font-bold hover:text-theme-800 transition-colors">Pushpa – 0766080063</a>
