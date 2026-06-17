@@ -323,7 +323,7 @@ export default function WeddingInvitation() {
       <MandalaFrame minimal={isLowPerformanceMode} />
       <FloatingPetals disabled={isLowPerformanceMode} />
 
-      <audio ref={audioRef} src="/music.mp3" loop />
+      <audio ref={audioRef} src="/Ed Sheeran - Perfect.mp3" loop />
 
       {isOpened && (
         <motion.button
