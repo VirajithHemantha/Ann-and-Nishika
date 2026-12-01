@@ -13,7 +13,9 @@ import { WEDDING, COUPLE, GOOGLE_SCRIPT_URL, mapsLink, mapsEmbed, parseGuestSlug
 const IMG = {
   envelope: "/a/envelope.webp", // cut-out of the envelope photo (original: /a/envelope.jpeg)
   background: "/a/background.jpeg", // tall pampas background
-  frame: "/a/frame.jpeg", // gold frame card
+  frame: "/a/frame.jpeg", // gold frame card (whole, for the small card inside the envelope)
+  frameTop: "/a/frame-top.webp", // slices of frame.jpeg for the tall cards
+  frameBottom: "/a/frame-bottom.webp",
 };
 
 const PAPER = "#ede5da"; // sampled from the pampas background
@@ -101,73 +103,120 @@ function FloatingPampas({ disabled = false }: { disabled?: boolean }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Gold frame card (frame.jpeg)                                        */
+/* Gold frame card                                                     */
 /* ------------------------------------------------------------------ */
 
-/** Text inside uses `cqw` units, so the card scales like a printed card. */
-function FramedCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+/**
+ * frame.jpeg is split into three slices so the card can grow taller without
+ * stretching the pampas: the flowered top and bottom keep their shape and the
+ * plain middle strip (just the two gold lines) repeats in between.
+ * Sizes use `cqw` (1% of card width) so the card scales like a printed card.
+ */
+function FramedCard({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className={`framed-card relative w-full flex flex-col justify-center shadow-[0_30px_70px_-25px_rgba(94,71,51,0.45)] ${className}`}
-      style={{ backgroundImage: `url(${IMG.frame})` }}
-    >
-      {/* soft paper glow so the corner flowers never fight with the text */}
-      <div className="absolute inset-[12%] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(251,241,229,0.9)_40%,rgba(251,241,229,0)_72%)]" />
-      <div className="relative flex flex-col items-center text-center px-[15%] pt-[19%] pb-[17%]">
+    <div className="frame-card relative w-full bg-[#fbf1e5] shadow-[0_30px_70px_-25px_rgba(94,71,51,0.45)]">
+      <div className="absolute inset-0 frame-middle" aria-hidden="true" />
+      <img src={IMG.frameTop} alt="" aria-hidden="true" className="absolute top-0 left-0 w-full pointer-events-none" />
+      <img src={IMG.frameBottom} alt="" aria-hidden="true" className="absolute bottom-0 left-0 w-full pointer-events-none" />
+      {/* Text stays inside the clear area between the flowers */}
+      <div className="relative z-10 flex flex-col items-center text-center px-[15cqw] pt-[26cqw] pb-[36cqw]">
         {children}
       </div>
     </div>
   );
 }
 
-const cardSmall = "uppercase text-stone-700 tracking-[0.14em] leading-[1.6] text-[2.55cqw]";
-const cardLabel = "uppercase text-theme-600 tracking-[0.25em] font-semibold text-[2.4cqw]";
+const cardLine = "font-cinzel uppercase text-stone-600 tracking-[0.1em] leading-[1.6] text-[2.9cqw] [text-wrap:balance]";
+const cardStrong = "font-cinzel uppercase text-stone-800 tracking-[0.08em] leading-[1.45] text-[3.3cqw] [text-wrap:balance]";
 
-function GuestLine({ guestName }: { guestName: string }) {
-  return guestName ? (
-    <p className="font-playball text-theme-800 text-[5.6cqw] leading-tight my-[1cqw] px-[2cqw]">{guestName}</p>
-  ) : (
-    <div className="w-[78%] border-b border-dotted border-stone-500/70 my-[3.5cqw]" />
+function CardDivider() {
+  return (
+    <div className="flex items-center justify-center gap-[2cqw] my-[4cqw] w-full" aria-hidden="true">
+      <span className="h-px w-[12cqw] bg-gradient-to-r from-transparent to-[#c9a45c]" />
+      <span className="w-[1.1cqw] h-[1.1cqw] rotate-45 bg-[#c9a45c]" />
+      <span className="h-px w-[12cqw] bg-gradient-to-l from-transparent to-[#c9a45c]" />
+    </div>
+  );
+}
+
+function CardGuest({ guestName, fallback }: { guestName: string; fallback: string }) {
+  return (
+    <p className="font-playball text-theme-800 text-[6.6cqw] leading-[1.25] my-[1.8cqw] break-words">
+      {guestName || fallback}
+    </p>
+  );
+}
+
+function CardDate() {
+  return (
+    <div className="w-full">
+      <p className={cardLine}>{WEDDING.dayName}</p>
+      <div className="flex items-center justify-center gap-[2.5cqw] w-full mt-[1cqw]">
+        <span className="flex-1 border-y border-stone-400/70 py-[1cqw] font-cinzel uppercase tracking-[0.15em] text-[3cqw] text-stone-700">
+          {WEDDING.monthName}
+        </span>
+        <span className="font-cinzel text-[11cqw] leading-none text-stone-800">{WEDDING.dayNumber}</span>
+        <span className="flex-1 border-y border-stone-400/70 py-[1cqw] font-cinzel tracking-[0.15em] text-[3cqw] text-stone-700">
+          {WEDDING.year}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** "16th January 2027" → 16<sup>th</sup> January 2027 */
+function Ordinal({ text }: { text: string }) {
+  const m = text.match(/^(\d+)(st|nd|rd|th)\s(.*)$/i);
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      {m[1]}
+      <sup className="text-[0.65em] lowercase">{m[2]}</sup> {m[3]}
+    </>
   );
 }
 
 function CeremonyCard({ guestName }: { guestName: string }) {
   return (
     <FramedCard>
-      <p className={cardSmall}>Together with their families</p>
-      <p className={`${cardSmall} mt-[1.5cqw]`}>{WEDDING.families.first}</p>
-      <p className={cardSmall}>and</p>
-      <p className={cardSmall}>Mrs. De Silva and the late<br />Mr. Nishantha De Silva</p>
-      <p className={`${cardSmall} mt-[1.5cqw]`}>request the pleasure of</p>
-      <GuestLine guestName={guestName} />
-      <p className={cardSmall}>at the wedding ceremony of their beloved children</p>
+      <p className={cardLine}>Together with their families</p>
+      <p className={`${cardStrong} mt-[3cqw]`}>{WEDDING.families.first}</p>
+      <p className="font-playball text-theme-600 text-[4.6cqw] leading-none my-[1.2cqw]">and</p>
+      <p className={cardStrong}>
+        Mrs. De Silva
+        <br />
+        and the late
+        <br />
+        Mr. Nishantha De Silva
+      </p>
 
-      <h1 className="font-cinzel text-stone-800 text-[9.5cqw] leading-none tracking-[0.06em] mt-[2.5cqw]">
-        {WEDDING.groomName.toUpperCase()}
-      </h1>
-      <p className="font-playball text-theme-600 text-[6.5cqw] leading-none my-[1cqw]">and</p>
-      <h1 className="font-cinzel text-stone-800 text-[9.5cqw] leading-none tracking-[0.06em]">
-        {WEDDING.brideName.toUpperCase()}
+      <CardDivider />
+
+      <p className={cardLine}>request the pleasure of</p>
+      <CardGuest guestName={guestName} fallback="your presence" />
+      <p className={cardLine}>at the wedding ceremony of their beloved children</p>
+
+      <h1 className="mt-[5cqw] flex flex-col items-center">
+        <span className="font-cinzel text-stone-800 text-[12.5cqw] leading-none tracking-[0.08em]">{WEDDING.groomName.toUpperCase()}</span>
+        <span className="font-playball text-theme-600 text-[7cqw] leading-none my-[1.5cqw]">and</span>
+        <span className="font-cinzel text-stone-800 text-[12.5cqw] leading-none tracking-[0.08em]">{WEDDING.brideName.toUpperCase()}</span>
       </h1>
 
-      <p className={`${cardSmall} mt-[3cqw]`}>as they unite in marriage</p>
-      <p className={cardSmall}>{WEDDING.dayName}</p>
-      <div className="flex items-center justify-center gap-[3cqw] w-full my-[1.5cqw]">
-        <span className="flex-1 border-y border-stone-500/60 py-[0.8cqw] uppercase tracking-[0.2em] text-[3cqw] text-stone-700">
-          {WEDDING.monthName}
-        </span>
-        <span className="font-cinzel text-[10cqw] leading-none text-stone-800">{WEDDING.dayNumber}</span>
-        <span className="flex-1 border-y border-stone-500/60 py-[0.8cqw] tracking-[0.2em] text-[3cqw] text-stone-700">
-          {WEDDING.year}
-        </span>
-      </div>
-      <p className={cardSmall}>at {WEDDING.ceremony.time}</p>
-      <p className="font-cinzel uppercase text-stone-800 tracking-[0.15em] text-[3.8cqw] leading-snug mt-[1cqw]">
+      <p className={`${cardLine} mt-[5cqw]`}>as they unite in marriage</p>
+
+      <CardDivider />
+
+      <CardDate />
+      <p className={`${cardLine} mt-[3cqw]`}>at {WEDDING.ceremony.time}</p>
+      <p className={`${cardStrong} mt-[1.5cqw]`}>
         {WEDDING.ceremony.venue}
         <br />
         {WEDDING.ceremony.city}
       </p>
-      <p className={`${cardSmall} mt-[2cqw]`}>Your presence will make our day even more special</p>
+
+      <p className={`${cardLine} mt-[4.5cqw]`}>
+        Your presence will make our day even more special
+      </p>
     </FramedCard>
   );
 }
@@ -175,39 +224,46 @@ function CeremonyCard({ guestName }: { guestName: string }) {
 function ReceptionCard({ guestName }: { guestName: string }) {
   return (
     <FramedCard>
-      <h2 className="font-cinzel uppercase text-stone-800 text-[8.5cqw] leading-[1.15] tracking-[0.12em]">
+      <h2 className="font-cinzel uppercase text-stone-800 text-[8.6cqw] leading-[1.15] tracking-[0.14em]">
         Wedding
         <br />
         Reception
       </h2>
-      <p className={`${cardSmall} mt-[4cqw]`}>Join us to celebrate our special day at</p>
-      <p className="font-cinzel uppercase text-stone-800 text-[6.5cqw] leading-[1.25] tracking-[0.12em] mt-[2cqw]">
+
+      <CardDivider />
+
+      <p className={cardLine}>Join us to celebrate our special day at</p>
+      <p className="font-cinzel uppercase text-stone-800 text-[6.4cqw] leading-[1.25] tracking-[0.12em] mt-[3cqw]">
         {WEDDING.reception.venue}
         <br />
         {WEDDING.reception.city}
       </p>
-      <p className={`${cardSmall} mt-[3cqw]`}>{WEDDING.reception.time}</p>
-      <p className={cardSmall}>{WEDDING.dayName}</p>
-      <div className="flex items-center justify-center gap-[3cqw] w-full my-[1.5cqw]">
-        <span className="flex-1 border-y border-stone-500/60 py-[0.8cqw] uppercase tracking-[0.2em] text-[3cqw] text-stone-700">
-          {WEDDING.monthName}
-        </span>
-        <span className="font-cinzel text-[10cqw] leading-none text-stone-800">{WEDDING.dayNumber}</span>
-        <span className="flex-1 border-y border-stone-500/60 py-[0.8cqw] tracking-[0.2em] text-[3cqw] text-stone-700">
-          {WEDDING.year}
-        </span>
-      </div>
-      <p className={`${cardSmall} mt-[2cqw]`}>We cordially invite</p>
-      <GuestLine guestName={guestName} />
-      <p className={cardSmall}>Your presence will make our day even more memorable</p>
-      <p className={`${cardSmall} mt-[3cqw]`}>
-        {WEDDING.rsvp.note} by {WEDDING.rsvp.deadline}
+      <p className={`${cardLine} mt-[3cqw] mb-[4cqw]`}>{WEDDING.reception.time}</p>
+
+      <CardDate />
+
+      <CardDivider />
+
+      <p className={cardLine}>We cordially invite</p>
+      <CardGuest guestName={guestName} fallback="you" />
+      <p className={cardLine}>
+        Your presence will make our day even more memorable
       </p>
-      {WEDDING.rsvp.contacts.map((c) => (
-        <a key={c.phone} href={`tel:${c.phone}`} className={`${cardSmall} hover:text-theme-700`}>
-          {c.name} {c.phone}
-        </a>
-      ))}
+
+      <CardDivider />
+
+      <p className={cardLine}>
+        {WEDDING.rsvp.note}
+        <br />
+        by <Ordinal text={WEDDING.rsvp.deadline} />
+      </p>
+      <div className="mt-[2.5cqw] flex flex-col items-center gap-[0.8cqw]">
+        {WEDDING.rsvp.contacts.map((c) => (
+          <a key={c.phone} href={`tel:${c.phone}`} className={`${cardStrong} text-[3.2cqw] hover:text-theme-700`}>
+            {c.name} {c.phone}
+          </a>
+        ))}
+      </div>
     </FramedCard>
   );
 }

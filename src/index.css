@@ -43,6 +43,18 @@ body {
   container-type: inline-size;
 }
 
+/* Tall gold frame card built from the frame.jpeg slices (see FramedCard) */
+.frame-card {
+  container-type: inline-size;
+  aspect-ratio: 720 / 939; /* natural size; grows taller when the text needs it */
+}
+
+.frame-middle {
+  background-image: url("/a/frame-middle.png");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+}
+
 /* Side pampas on wide screens fade into the paper colour */
 .pampas-fade-right {
   -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
