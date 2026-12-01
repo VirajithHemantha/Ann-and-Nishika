@@ -22,5 +22,10 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "exclude": [
+    "code.ts",
+    "dist",
+    "node_modules"
+  ]
 }

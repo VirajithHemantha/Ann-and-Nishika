@@ -9,6 +9,8 @@ createRoot(document.getElementById('root')!).render(
     <Routes>
       <Route path="/" element={<App />} />
       <Route path="/admin" element={<Admin />} />
+      {/* Personalised invitation: /{guestName} */}
+      <Route path="/:guest" element={<App />} />
     </Routes>
   </BrowserRouter>
 );
