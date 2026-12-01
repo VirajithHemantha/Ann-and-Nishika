@@ -49,9 +49,9 @@ export const WEDDING = {
 
 export const COUPLE = `${WEDDING.groomName} & ${WEDDING.brideName}`;
 
-// Google Apps Script Web App URL (deployment of /code.ts). Replace after redeploying.
+// Google Apps Script Web App URL (deployment of /code.ts)
 export const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwOyg_pU8d6iOfJ9EV7CXy59AdrUm8QfrsKvTHohscSGDyJZcdXCx6_QcJEYAcZTZHy/exec";
+  "https://script.google.com/macros/s/AKfycbwHUygVQWgcCVnGw4e--RVHt6-3vCwIrMiCLkKr4wNQMFUI18V6ZM7sV_Hs743qBy5M1A/exec";
 
 export const mapsLink = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
